@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use SiennaScope in your work, please cite it as below."
+title: "SiennaScope: end-to-end power-systems modeling on the Sienna stack"
+abstract: >-
+  SiennaScope is an open-source platform that carries a single transmission
+  system through production-cost operations, multi-period capacity expansion,
+  and network power flow, built on the Sienna ecosystem (PowerSystems.jl,
+  PowerSimulations.jl, PowerFlows.jl), with an interactive results studio.
+type: software
+version: 1.0.0
+date-released: "2026-06-15"
+license: BSD-3-Clause
+repository-code: "https://github.com/burhanwork/siennascope"
+url: "https://burhanwork.github.io/SiennaScope.jl/"
+authors:
+  - name: "SiennaScope contributors"
+keywords:
+  - power systems
+  - energy systems modeling
+  - capacity expansion
+  - production cost modeling
+  - power flow
+  - optimization
+  - Julia
+  - Sienna

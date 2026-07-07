@@ -1,0 +1,43 @@
+name: Format Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    name: JuliaFormatter
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.11'
+      - uses: julia-actions/cache@v2
+      - name: Install JuliaFormatter
+        run: julia -e 'using Pkg; Pkg.add(PackageSpec(name = "JuliaFormatter", version = "1"))'
+      - name: Check formatting of src/ and test/
+        run: |
+          julia -e '
+            using JuliaFormatter
+            formatted = format(["src", "test"]; verbose = true)
+            if formatted
+                @info "All files in src/ and test/ are correctly formatted."
+            else
+                @error """
+                Some files are not formatted according to .JuliaFormatter.toml.
+                Run `using JuliaFormatter; format(["src", "test"])` locally and commit the changes.
+                """
+                write(stdout, read(`git diff --color=always`))
+                exit(1)
+            end'
