@@ -1,0 +1,677 @@
+{
+  "name": "Tri-Regional Interconnection",
+  "base_power_mva": 100.0,
+  "n_bus": 12,
+  "n_branch": 17,
+  "n_generators": 27,
+  "n_storage": 3,
+  "total_capacity_mw": 10100.0,
+  "buses": [
+    {
+      "id": "C1",
+      "name": "Harbor",
+      "zone": "Coast",
+      "x": 15.0,
+      "y": 26.0,
+      "base_kv": 230.0,
+      "type": "REF"
+    },
+    {
+      "id": "C2",
+      "name": "Marina",
+      "zone": "Coast",
+      "x": 26.0,
+      "y": 18.0,
+      "base_kv": 230.0,
+      "type": "PV"
+    },
+    {
+      "id": "C3",
+      "name": "Bayfront",
+      "zone": "Coast",
+      "x": 19.0,
+      "y": 41.0,
+      "base_kv": 230.0,
+      "type": "PQ"
+    },
+    {
+      "id": "C4",
+      "name": "Cape",
+      "zone": "Coast",
+      "x": 31.0,
+      "y": 34.0,
+      "base_kv": 230.0,
+      "type": "PQ"
+    },
+    {
+      "id": "D1",
+      "name": "Mesa",
+      "zone": "Desert",
+      "x": 60.0,
+      "y": 19.0,
+      "base_kv": 230.0,
+      "type": "PV"
+    },
+    {
+      "id": "D2",
+      "name": "Dune",
+      "zone": "Desert",
+      "x": 76.0,
+      "y": 15.0,
+      "base_kv": 230.0,
+      "type": "PQ"
+    },
+    {
+      "id": "D3",
+      "name": "Canyon",
+      "zone": "Desert",
+      "x": 81.0,
+      "y": 31.0,
+      "base_kv": 230.0,
+      "type": "PV"
+    },
+    {
+      "id": "D4",
+      "name": "Basin",
+      "zone": "Desert",
+      "x": 64.0,
+      "y": 36.0,
+      "base_kv": 230.0,
+      "type": "PQ"
+    },
+    {
+      "id": "H1",
+      "name": "Summit",
+      "zone": "Highlands",
+      "x": 40.0,
+      "y": 67.0,
+      "base_kv": 230.0,
+      "type": "PV"
+    },
+    {
+      "id": "H2",
+      "name": "Ridge",
+      "zone": "Highlands",
+      "x": 56.0,
+      "y": 72.0,
+      "base_kv": 230.0,
+      "type": "PV"
+    },
+    {
+      "id": "H3",
+      "name": "Glacier",
+      "zone": "Highlands",
+      "x": 47.0,
+      "y": 83.0,
+      "base_kv": 230.0,
+      "type": "PQ"
+    },
+    {
+      "id": "H4",
+      "name": "Pass",
+      "zone": "Highlands",
+      "x": 37.0,
+      "y": 80.0,
+      "base_kv": 230.0,
+      "type": "PQ"
+    }
+  ],
+  "branches": [
+    {
+      "id": "L_C1_C2",
+      "name": "Harbor-Marina",
+      "from": "C1",
+      "to": "C2",
+      "rating": 1400.0,
+      "x_pu": 0.042,
+      "kind": "line"
+    },
+    {
+      "id": "L_C1_C3",
+      "name": "Harbor-Bayfront",
+      "from": "C1",
+      "to": "C3",
+      "rating": 1200.0,
+      "x_pu": 0.05,
+      "kind": "line"
+    },
+    {
+      "id": "L_C2_C4",
+      "name": "Marina-Cape",
+      "from": "C2",
+      "to": "C4",
+      "rating": 1300.0,
+      "x_pu": 0.038,
+      "kind": "line"
+    },
+    {
+      "id": "L_C3_C4",
+      "name": "Bayfront-Cape",
+      "from": "C3",
+      "to": "C4",
+      "rating": 1000.0,
+      "x_pu": 0.055,
+      "kind": "line"
+    },
+    {
+      "id": "L_C1_C4",
+      "name": "Harbor-Cape",
+      "from": "C1",
+      "to": "C4",
+      "rating": 900.0,
+      "x_pu": 0.061,
+      "kind": "line"
+    },
+    {
+      "id": "L_D1_D2",
+      "name": "Mesa-Dune",
+      "from": "D1",
+      "to": "D2",
+      "rating": 1200.0,
+      "x_pu": 0.044,
+      "kind": "line"
+    },
+    {
+      "id": "L_D1_D4",
+      "name": "Mesa-Basin",
+      "from": "D1",
+      "to": "D4",
+      "rating": 1100.0,
+      "x_pu": 0.049,
+      "kind": "line"
+    },
+    {
+      "id": "L_D2_D3",
+      "name": "Dune-Canyon",
+      "from": "D2",
+      "to": "D3",
+      "rating": 1200.0,
+      "x_pu": 0.041,
+      "kind": "line"
+    },
+    {
+      "id": "L_D3_D4",
+      "name": "Canyon-Basin",
+      "from": "D3",
+      "to": "D4",
+      "rating": 1000.0,
+      "x_pu": 0.052,
+      "kind": "line"
+    },
+    {
+      "id": "L_D1_D3",
+      "name": "Mesa-Canyon",
+      "from": "D1",
+      "to": "D3",
+      "rating": 850.0,
+      "x_pu": 0.068,
+      "kind": "line"
+    },
+    {
+      "id": "L_H1_H2",
+      "name": "Summit-Ridge",
+      "from": "H1",
+      "to": "H2",
+      "rating": 1100.0,
+      "x_pu": 0.047,
+      "kind": "line"
+    },
+    {
+      "id": "L_H1_H4",
+      "name": "Summit-Pass",
+      "from": "H1",
+      "to": "H4",
+      "rating": 1000.0,
+      "x_pu": 0.053,
+      "kind": "line"
+    },
+    {
+      "id": "L_H2_H3",
+      "name": "Ridge-Glacier",
+      "from": "H2",
+      "to": "H3",
+      "rating": 1050.0,
+      "x_pu": 0.045,
+      "kind": "line"
+    },
+    {
+      "id": "L_H3_H4",
+      "name": "Glacier-Pass",
+      "from": "H3",
+      "to": "H4",
+      "rating": 950.0,
+      "x_pu": 0.058,
+      "kind": "line"
+    },
+    {
+      "id": "TIE_C_D",
+      "name": "Cape-Mesa Intertie",
+      "from": "C4",
+      "to": "D1",
+      "rating": 820.0,
+      "x_pu": 0.092,
+      "kind": "tie"
+    },
+    {
+      "id": "TIE_D_H",
+      "name": "Basin-Summit Intertie",
+      "from": "D4",
+      "to": "H1",
+      "rating": 760.0,
+      "x_pu": 0.098,
+      "kind": "tie"
+    },
+    {
+      "id": "TIE_H_C",
+      "name": "Pass-Bayfront Intertie",
+      "from": "H4",
+      "to": "C3",
+      "rating": 720.0,
+      "x_pu": 0.104,
+      "kind": "tie"
+    }
+  ],
+  "generators": [
+    {
+      "id": "NUC1",
+      "name": "Harbor Point Nuclear",
+      "bus": "C1",
+      "zone": "Coast",
+      "tech": "nuclear",
+      "capacity": 1250.0,
+      "var_cost": 9.79,
+      "co2": 0.0
+    },
+    {
+      "id": "CC_C1",
+      "name": "Marina CC",
+      "bus": "C2",
+      "zone": "Coast",
+      "tech": "gas_cc",
+      "capacity": 480.0,
+      "var_cost": 34.1,
+      "co2": 0.34
+    },
+    {
+      "id": "CC_C2",
+      "name": "Bayfront CC",
+      "bus": "C3",
+      "zone": "Coast",
+      "tech": "gas_cc",
+      "capacity": 450.0,
+      "var_cost": 34.85,
+      "co2": 0.348
+    },
+    {
+      "id": "CT_C1",
+      "name": "Cape Peaker A",
+      "bus": "C4",
+      "zone": "Coast",
+      "tech": "gas_ct",
+      "capacity": 130.0,
+      "var_cost": 67.5,
+      "co2": 0.557
+    },
+    {
+      "id": "CT_C2",
+      "name": "Marina Peaker",
+      "bus": "C2",
+      "zone": "Coast",
+      "tech": "gas_ct",
+      "capacity": 120.0,
+      "var_cost": 69.3,
+      "co2": 0.573
+    },
+    {
+      "id": "OSW1",
+      "name": "Cape Offshore Wind",
+      "bus": "C4",
+      "zone": "Coast",
+      "tech": "wind_offshore",
+      "capacity": 600.0,
+      "var_cost": 0.0,
+      "co2": 0.0
+    },
+    {
+      "id": "PV_C1",
+      "name": "Bayfront Solar",
+      "bus": "C3",
+      "zone": "Coast",
+      "tech": "solar_pv",
+      "capacity": 300.0,
+      "var_cost": 0.0,
+      "co2": 0.0
+    },
+    {
+      "id": "COAL1",
+      "name": "Summit Coal 1",
+      "bus": "H1",
+      "zone": "Highlands",
+      "tech": "coal",
+      "capacity": 410.0,
+      "var_cost": 29.98,
+      "co2": 0.93
+    },
+    {
+      "id": "COAL2",
+      "name": "Ridge Coal 2",
+      "bus": "H2",
+      "zone": "Highlands",
+      "tech": "coal",
+      "capacity": 410.0,
+      "var_cost": 30.37,
+      "co2": 0.944
+    },
+    {
+      "id": "CC_H1",
+      "name": "Glacier CC",
+      "bus": "H3",
+      "zone": "Highlands",
+      "tech": "gas_cc",
+      "capacity": 450.0,
+      "var_cost": 35.6,
+      "co2": 0.356
+    },
+    {
+      "id": "CC_H2",
+      "name": "Summit CC",
+      "bus": "H1",
+      "zone": "Highlands",
+      "tech": "gas_cc",
+      "capacity": 430.0,
+      "var_cost": 34.6,
+      "co2": 0.345
+    },
+    {
+      "id": "CT_H1",
+      "name": "Pass Peaker",
+      "bus": "H4",
+      "zone": "Highlands",
+      "tech": "gas_ct",
+      "capacity": 120.0,
+      "var_cost": 69.9,
+      "co2": 0.578
+    },
+    {
+      "id": "CT_H2",
+      "name": "Ridge Peaker",
+      "bus": "H2",
+      "zone": "Highlands",
+      "tech": "gas_ct",
+      "capacity": 110.0,
+      "var_cost": 71.1,
+      "co2": 0.589
+    },
+    {
+      "id": "HYD1",
+      "name": "Summit Hydro",
+      "bus": "H1",
+      "zone": "Highlands",
+      "tech": "hydro",
+      "capacity": 350.0,
+      "var_cost": 1.0,
+      "co2": 0.0
+    },
+    {
+      "id": "HYD2",
+      "name": "Glacier Hydro",
+      "bus": "H3",
+      "zone": "Highlands",
+      "tech": "hydro",
+      "capacity": 300.0,
+      "var_cost": 1.0,
+      "co2": 0.0
+    },
+    {
+      "id": "HYD3",
+      "name": "Pass Hydro",
+      "bus": "H4",
+      "zone": "Highlands",
+      "tech": "hydro",
+      "capacity": 250.0,
+      "var_cost": 1.0,
+      "co2": 0.0
+    },
+    {
+      "id": "WIND_H1",
+      "name": "Ridge Wind",
+      "bus": "H2",
+      "zone": "Highlands",
+      "tech": "wind_onshore",
+      "capacity": 400.0,
+      "var_cost": 0.0,
+      "co2": 0.0
+    },
+    {
+      "id": "WIND_H2",
+      "name": "Pass Wind",
+      "bus": "H4",
+      "zone": "Highlands",
+      "tech": "wind_onshore",
+      "capacity": 350.0,
+      "var_cost": 0.0,
+      "co2": 0.0
+    },
+    {
+      "id": "WIND_H3",
+      "name": "Summit Wind",
+      "bus": "H1",
+      "zone": "Highlands",
+      "tech": "wind_onshore",
+      "capacity": 300.0,
+      "var_cost": 0.0,
+      "co2": 0.0
+    },
+    {
+      "id": "PV_H1",
+      "name": "Glacier Solar",
+      "bus": "H3",
+      "zone": "Highlands",
+      "tech": "solar_pv",
+      "capacity": 300.0,
+      "var_cost": 0.0,
+      "co2": 0.0
+    },
+    {
+      "id": "CC_D1",
+      "name": "Mesa CC",
+      "bus": "D1",
+      "zone": "Desert",
+      "tech": "gas_cc",
+      "capacity": 450.0,
+      "var_cost": 35.1,
+      "co2": 0.35
+    },
+    {
+      "id": "CT_D1",
+      "name": "Dune Peaker",
+      "bus": "D2",
+      "zone": "Desert",
+      "tech": "gas_ct",
+      "capacity": 120.0,
+      "var_cost": 68.1,
+      "co2": 0.562
+    },
+    {
+      "id": "CT_D2",
+      "name": "Canyon Peaker",
+      "bus": "D3",
+      "zone": "Desert",
+      "tech": "gas_ct",
+      "capacity": 120.0,
+      "var_cost": 68.7,
+      "co2": 0.567
+    },
+    {
+      "id": "PV_D1",
+      "name": "Mesa Solar",
+      "bus": "D1",
+      "zone": "Desert",
+      "tech": "solar_pv",
+      "capacity": 400.0,
+      "var_cost": 0.0,
+      "co2": 0.0
+    },
+    {
+      "id": "PV_D2",
+      "name": "Dune Solar",
+      "bus": "D2",
+      "zone": "Desert",
+      "tech": "solar_pv",
+      "capacity": 400.0,
+      "var_cost": 0.0,
+      "co2": 0.0
+    },
+    {
+      "id": "PV_D3",
+      "name": "Basin Solar",
+      "bus": "D4",
+      "zone": "Desert",
+      "tech": "solar_pv",
+      "capacity": 350.0,
+      "var_cost": 0.0,
+      "co2": 0.0
+    },
+    {
+      "id": "WIND_D1",
+      "name": "Canyon Wind",
+      "bus": "D3",
+      "zone": "Desert",
+      "tech": "wind_onshore",
+      "capacity": 300.0,
+      "var_cost": 0.0,
+      "co2": 0.0
+    }
+  ],
+  "fleet_mw": {
+    "coal": 820.0,
+    "gas_cc": 2260.0,
+    "gas_ct": 720.0,
+    "hydro": 900.0,
+    "nuclear": 1250.0,
+    "solar_pv": 1750.0,
+    "wind_offshore": 600.0,
+    "wind_onshore": 1350.0,
+    "battery": 450.0
+  },
+  "fleet_by_zone_mw": {
+    "Coast": {
+      "gas_cc": 930.0,
+      "gas_ct": 250.0,
+      "nuclear": 1250.0,
+      "solar_pv": 300.0,
+      "wind_offshore": 600.0,
+      "battery": 150.0
+    },
+    "Desert": {
+      "gas_cc": 450.0,
+      "gas_ct": 240.0,
+      "solar_pv": 1150.0,
+      "wind_onshore": 300.0,
+      "battery": 200.0
+    },
+    "Highlands": {
+      "coal": 820.0,
+      "gas_cc": 880.0,
+      "gas_ct": 230.0,
+      "hydro": 900.0,
+      "solar_pv": 300.0,
+      "wind_onshore": 1050.0,
+      "battery": 100.0
+    }
+  },
+  "tech_meta": {
+    "nuclear": {
+      "label": "Nuclear",
+      "color": "#c026d3",
+      "group": "firm",
+      "order": 0
+    },
+    "coal": {
+      "label": "Coal",
+      "color": "#57534e",
+      "group": "fossil",
+      "order": 1
+    },
+    "gas_cc": {
+      "label": "Gas CC",
+      "color": "#0ea5e9",
+      "group": "fossil",
+      "order": 2
+    },
+    "gas_ct": {
+      "label": "Gas CT",
+      "color": "#38bdf8",
+      "group": "fossil",
+      "order": 3
+    },
+    "hydro": {
+      "label": "Hydro",
+      "color": "#2563eb",
+      "group": "renewable",
+      "order": 4
+    },
+    "wind_onshore": {
+      "label": "Onshore Wind",
+      "color": "#14b8a6",
+      "group": "renewable",
+      "order": 5
+    },
+    "wind_offshore": {
+      "label": "Offshore Wind",
+      "color": "#0d9488",
+      "group": "renewable",
+      "order": 6
+    },
+    "solar_pv": {
+      "label": "Solar PV",
+      "color": "#f59e0b",
+      "group": "renewable",
+      "order": 7
+    },
+    "battery": {
+      "label": "Battery",
+      "color": "#a3e635",
+      "group": "storage",
+      "order": 8
+    },
+    "battery_4h": {
+      "label": "Battery (4h)",
+      "color": "#a3e635",
+      "group": "storage",
+      "order": 8
+    },
+    "battery_8h": {
+      "label": "Battery (8h)",
+      "color": "#84cc16",
+      "group": "storage",
+      "order": 9
+    },
+    "unserved": {
+      "label": "Unserved",
+      "color": "#ef4444",
+      "group": "unserved",
+      "order": 99
+    },
+    "curtailment": {
+      "label": "Curtailed",
+      "color": "#475569",
+      "group": "curtailment",
+      "order": 98
+    }
+  },
+  "zone_meta": {
+    "Coast": {
+      "color": "#38bdf8",
+      "blurb": "Dense coastal load center; nuclear + offshore wind + gas."
+    },
+    "Desert": {
+      "color": "#f59e0b",
+      "blurb": "Solar-rich exporter with midday surplus and gas backup."
+    },
+    "Highlands": {
+      "color": "#22d3ee",
+      "blurb": "Hydro and wind resource hub; legacy coal retiring."
+    }
+  }
+}

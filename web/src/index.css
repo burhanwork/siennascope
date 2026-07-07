@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-950 text-slate-200 font-sans antialiased;
+  background-image:
+    radial-gradient(900px 500px at 78% -8%, rgba(56, 189, 248, 0.12), transparent 60%),
+    radial-gradient(800px 500px at 12% 8%, rgba(192, 38, 211, 0.1), transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Subtle blueprint grid behind the whole page */
+.bg-blueprint {
+  background-image: var(--tw-bg-grid, none);
+  background-size: 40px 40px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/5 bg-ink-900/60 backdrop-blur-xl shadow-card;
+  }
+  .card-pad {
+    @apply p-5 sm:p-6;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300;
+  }
+  .stat-value {
+    @apply font-mono text-3xl font-semibold tracking-tight text-white sm:text-4xl;
+  }
+  .section-title {
+    @apply text-2xl font-bold tracking-tight text-white sm:text-3xl;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-brand-glow;
+  }
+  .link-muted {
+    @apply text-slate-400 transition-colors hover:text-white;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #070b14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+  border: 2px solid #070b14;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Recharts theming tweaks */
+.recharts-cartesian-axis-tick-value {
+  fill: #64748b;
+  font-size: 11px;
+  font-family: "JetBrains Mono", monospace;
+}
+.recharts-default-tooltip {
+  border-radius: 12px !important;
+}
+.recharts-tooltip-wrapper:focus {
+  outline: none;
+}
