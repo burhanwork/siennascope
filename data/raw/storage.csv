@@ -1,0 +1,4 @@
+stor_id,name,bus,zone,power_mw,energy_mwh,efficiency,capacity_credit
+BAT_C1,Harbor Storage,C1,Coast,150,600,0.88,0.95
+BAT_D1,Dune Storage,D2,Desert,200,800,0.88,0.95
+BAT_H1,Pass Storage,H4,Highlands,100,400,0.88,0.95

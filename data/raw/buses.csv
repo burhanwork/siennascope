@@ -1,0 +1,13 @@
+bus_id,name,zone,base_kv,bustype,load_share,x,y
+C1,Harbor,Coast,230,REF,0.32,15,26
+C2,Marina,Coast,230,PV,0.30,26,18
+C3,Bayfront,Coast,230,PQ,0.22,19,41
+C4,Cape,Coast,230,PQ,0.16,31,34
+D1,Mesa,Desert,230,PV,0.30,60,19
+D2,Dune,Desert,230,PQ,0.28,76,15
+D3,Canyon,Desert,230,PV,0.24,81,31
+D4,Basin,Desert,230,PQ,0.18,64,36
+H1,Summit,Highlands,230,PV,0.31,40,67
+H2,Ridge,Highlands,230,PV,0.29,56,72
+H3,Glacier,Highlands,230,PQ,0.23,47,83
+H4,Pass,Highlands,230,PQ,0.17,37,80

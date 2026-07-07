@@ -1,0 +1,28 @@
+gen_id,name,bus,zone,tech,fuel,prime_mover,capacity_mw,min_mw,heat_rate,fuel_price,vom,fom,co2_tons_per_mwh,capacity_credit,must_run
+NUC1,Harbor Point Nuclear,C1,Coast,nuclear,uranium,ST,1250,900,10.40,0.72,2.30,118.0,0.000,0.95,1
+CC_C1,Marina CC,C2,Coast,gas_cc,naturalgas,CC,480,160,6.40,5.00,2.10,14.5,0.340,0.92,0
+CC_C2,Bayfront CC,C3,Coast,gas_cc,naturalgas,CC,450,150,6.55,5.00,2.10,14.5,0.348,0.92,0
+CT_C1,Cape Peaker A,C4,Coast,gas_ct,naturalgas,GT,130,20,10.50,6.00,4.50,7.0,0.557,0.90,0
+CT_C2,Marina Peaker,C2,Coast,gas_ct,naturalgas,GT,120,20,10.80,6.00,4.50,7.0,0.573,0.90,0
+OSW1,Cape Offshore Wind,C4,Coast,wind_offshore,wind,WT,600,0,0.00,0.00,0.00,110.0,0.000,0.25,0
+PV_C1,Bayfront Solar,C3,Coast,solar_pv,sun,PV,300,0,0.00,0.00,0.00,18.0,0.000,0.10,0
+COAL1,Summit Coal 1,H1,Highlands,coal,coal,ST,410,170,9.80,2.60,4.50,40.0,0.930,0.90,0
+COAL2,Ridge Coal 2,H2,Highlands,coal,coal,ST,410,170,9.95,2.60,4.50,40.0,0.944,0.90,0
+CC_H1,Glacier CC,H3,Highlands,gas_cc,naturalgas,CC,450,150,6.70,5.00,2.10,14.5,0.356,0.92,0
+CC_H2,Summit CC,H1,Highlands,gas_cc,naturalgas,CC,430,140,6.50,5.00,2.10,14.5,0.345,0.92,0
+CT_H1,Pass Peaker,H4,Highlands,gas_ct,naturalgas,GT,120,20,10.90,6.00,4.50,7.0,0.578,0.90,0
+CT_H2,Ridge Peaker,H2,Highlands,gas_ct,naturalgas,GT,110,20,11.10,6.00,4.50,7.0,0.589,0.90,0
+HYD1,Summit Hydro,H1,Highlands,hydro,water,HY,350,0,0.00,0.00,1.00,16.0,0.000,0.50,0
+HYD2,Glacier Hydro,H3,Highlands,hydro,water,HY,300,0,0.00,0.00,1.00,16.0,0.000,0.50,0
+HYD3,Pass Hydro,H4,Highlands,hydro,water,HY,250,0,0.00,0.00,1.00,16.0,0.000,0.50,0
+WIND_H1,Ridge Wind,H2,Highlands,wind_onshore,wind,WT,400,0,0.00,0.00,0.00,42.0,0.000,0.18,0
+WIND_H2,Pass Wind,H4,Highlands,wind_onshore,wind,WT,350,0,0.00,0.00,0.00,42.0,0.000,0.18,0
+WIND_H3,Summit Wind,H1,Highlands,wind_onshore,wind,WT,300,0,0.00,0.00,0.00,42.0,0.000,0.18,0
+PV_H1,Glacier Solar,H3,Highlands,solar_pv,sun,PV,300,0,0.00,0.00,0.00,18.0,0.000,0.10,0
+CC_D1,Mesa CC,D1,Desert,gas_cc,naturalgas,CC,450,150,6.60,5.00,2.10,14.5,0.350,0.92,0
+CT_D1,Dune Peaker,D2,Desert,gas_ct,naturalgas,GT,120,20,10.60,6.00,4.50,7.0,0.562,0.90,0
+CT_D2,Canyon Peaker,D3,Desert,gas_ct,naturalgas,GT,120,20,10.70,6.00,4.50,7.0,0.567,0.90,0
+PV_D1,Mesa Solar,D1,Desert,solar_pv,sun,PV,400,0,0.00,0.00,0.00,18.0,0.000,0.10,0
+PV_D2,Dune Solar,D2,Desert,solar_pv,sun,PV,400,0,0.00,0.00,0.00,18.0,0.000,0.10,0
+PV_D3,Basin Solar,D4,Desert,solar_pv,sun,PV,350,0,0.00,0.00,0.00,18.0,0.000,0.10,0
+WIND_D1,Canyon Wind,D3,Desert,wind_onshore,wind,WT,300,0,0.00,0.00,0.00,42.0,0.000,0.18,0

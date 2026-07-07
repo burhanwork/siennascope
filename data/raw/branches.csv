@@ -1,0 +1,18 @@
+branch_id,name,from_bus,to_bus,r_pu,x_pu,rating_mw,kind
+L_C1_C2,Harbor-Marina,C1,C2,0.006,0.042,1400,line
+L_C1_C3,Harbor-Bayfront,C1,C3,0.007,0.050,1200,line
+L_C2_C4,Marina-Cape,C2,C4,0.005,0.038,1300,line
+L_C3_C4,Bayfront-Cape,C3,C4,0.008,0.055,1000,line
+L_C1_C4,Harbor-Cape,C1,C4,0.009,0.061,900,line
+L_D1_D2,Mesa-Dune,D1,D2,0.006,0.044,1200,line
+L_D1_D4,Mesa-Basin,D1,D4,0.007,0.049,1100,line
+L_D2_D3,Dune-Canyon,D2,D3,0.006,0.041,1200,line
+L_D3_D4,Canyon-Basin,D3,D4,0.008,0.052,1000,line
+L_D1_D3,Mesa-Canyon,D1,D3,0.010,0.068,850,line
+L_H1_H2,Summit-Ridge,H1,H2,0.007,0.047,1100,line
+L_H1_H4,Summit-Pass,H1,H4,0.008,0.053,1000,line
+L_H2_H3,Ridge-Glacier,H2,H3,0.007,0.045,1050,line
+L_H3_H4,Glacier-Pass,H3,H4,0.009,0.058,950,line
+TIE_C_D,Cape-Mesa Intertie,C4,D1,0.012,0.092,820,tie
+TIE_D_H,Basin-Summit Intertie,D4,H1,0.013,0.098,760,tie
+TIE_H_C,Pass-Bayfront Intertie,H4,C3,0.014,0.104,720,tie
