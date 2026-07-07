@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ultra Tech LLC: Technical &amp; Management Proposal, NLR Sienna Subcontract</title>
+<link rel="stylesheet" href="assets/doc.css"/>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="page cover">
+  <div class="cover-inner">
+    <div class="grid-lines"></div>
+    <div class="cover-top">
+      <img src="assets/ultratech-logo-light.svg" alt="Ultra Tech LLC"/>
+      <span class="cover-badge">Technical &amp; Management Proposal</span>
+    </div>
+
+    <div class="cover-mid">
+      <div class="kick">Response to NLR Statement of Need</div>
+      <h1>Subcontract support for the<br/><span class="accent">Sienna</span> energy-modeling platform.</h1>
+      <div class="sub">
+        Ultra&nbsp;Tech LLC proposes software development, technical advisory, and training services to advance Sienna
+        platform capabilities in line with NLR's research and project objectives. We come to the work having already built
+        an end-to-end platform on the Sienna stack.
+      </div>
+      <div class="rule"></div>
+
+      <div class="cover-meta">
+        <div class="mrow"><span class="ml">Submitted to</span><span class="mv">National Laboratory of the Rockies (NLR)</span></div>
+        <div class="mrow"><span class="ml">Submitted by</span><span class="mv">Ultra Tech LLC</span></div>
+        <div class="mrow"><span class="ml">Re</span><span class="mv">Sienna development · advisory · training</span></div>
+        <div class="mrow"><span class="ml">Date · Validity</span><span class="mv">15 June 2026 · 90 days</span></div>
+      </div>
+
+      <div class="cover-chips">
+        <span class="mono">PowerSystems.jl</span>
+        <span class="mono">PowerSimulations.jl</span>
+        <span class="mono">PowerFlows.jl</span>
+        <span>Production cost</span>
+        <span>Capacity expansion</span>
+        <span>Power flow</span>
+        <span>CI/CD · Training</span>
+      </div>
+    </div>
+
+    <div class="cover-foot">
+      <span>info@ultratechteam.com</span>
+      <span>ultratechteam.com</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ P2 — TRANSMITTAL ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">Letter of Transmittal</p>
+    <h2 class="sec">Cover letter</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p style="font-size:9pt;color:var(--faint);margin-bottom:10px">15 June 2026 &nbsp;·&nbsp; National Laboratory of the Rockies, Sienna Program Office</p>
+
+  <p>Dear Members of the Evaluation Team,</p>
+
+  <p>
+    Ultra&nbsp;Tech LLC is pleased to submit this proposal in response to NLR's need for subcontract support for Sienna
+    software development, technical advisory, and training. Sienna is central to NLR's research, technical assistance, and
+    applied analysis, including engagements with energy authorities, regulators, utilities, and system operators. That work
+    calls for a partner who already knows the platform well.
+  </p>
+  <p>
+    Our engineers designed and built the Ultra&nbsp;Tech Sienna Reference Platform, a system that carries one transmission
+    system through production-cost operations, capacity expansion, and network power flow on
+    <span class="mono">PowerSystems.jl</span>, <span class="mono">PowerSimulations.jl</span> and
+    <span class="mono">PowerFlows.jl</span>, with mixed-integer optimization, continuous integration, a Documenter.jl site,
+    and a training curriculum. We built it on our own initiative as a capability demonstrator; it was not performed under
+    contract. It exercises every capability in your Statement of Need, and the accompanying dossier walks through it.
+  </p>
+  <p>
+    The pages that follow set out how we understand the engagement, a requirement-by-requirement compliance matrix, our
+    technical approach across the three service lines, key personnel, and how we would manage delivery. We would welcome
+    the chance to support NLR's work and are ready to begin.
+  </p>
+  <p style="margin-top:14px">Respectfully submitted,</p>
+  <p style="margin-top:22px;margin-bottom:0;border-top:1px solid var(--line);width:62mm;padding-top:6px">
+    <strong>[Name], [Title]</strong><br/><span class="muted" style="font-size:9pt">Ultra Tech LLC · info@ultratechteam.com</span></p>
+
+  <div class="hr" style="margin-top:14px"></div>
+
+  <h3>Company snapshot</h3>
+  <div class="cols-3" style="margin-top:4px">
+    <div class="card soft">
+      <h4>Who we are</h4>
+      <p style="font-size:9pt;margin:0" class="muted">A software engineering firm working in scientific computing and optimization for energy-systems modeling, with hands-on Sienna-stack experience.</p>
+    </div>
+    <div class="card soft">
+      <h4>What we do</h4>
+      <p style="font-size:9pt;margin:0" class="muted">Model and platform development in Julia, optimization (UC/ED, power flow, capacity expansion), reproducible analytics, CI/CD, and technical training.</p>
+    </div>
+    <div class="card soft">
+      <h4>Reference project</h4>
+      <p style="font-size:9pt;margin:0" class="muted">The <strong>Ultra Tech Sienna Reference Platform</strong> (v1.0.0), an end-to-end platform on the Sienna stack we built to demonstrate capability. See §5.</p>
+    </div>
+  </div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>NLR Sienna Subcontract</span></div>
+</section>
+
+<!-- ============================ P3 — UNDERSTANDING ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">1 · Understanding &amp; Scope</p>
+    <h2 class="sec">How we understand NLR's objectives</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p>
+    Sienna is an open-source energy-systems modeling platform, built mainly in Julia, that provides tools for
+    power-systems simulation, capacity planning, power-flow analysis, and results analytics. NLR stewards it and uses it as
+    a core platform for research, technical assistance, and applied analysis. As we read the Statement of Need, the
+    subcontract support covers three service lines.
+  </p>
+
+  <div class="cols-3" style="margin-top:6px">
+    <div class="card tint">
+      <div class="icn">❮❯</div>
+      <h3>A · Software development</h3>
+      <p style="font-size:9pt;margin:0" class="muted">Feature development, model extension, testing and hardening across the Sienna packages, delivered through the project's version-control and code-review workflow.</p>
+    </div>
+    <div class="card tint">
+      <div class="icn">◎</div>
+      <h3>B · Technical advisory</h3>
+      <p style="font-size:9pt;margin:0" class="muted">Responsive guidance within defined timelines and deliverable structures: design reviews, modeling support, and troubleshooting for NLR projects.</p>
+    </div>
+    <div class="card tint">
+      <div class="icn">❦</div>
+      <h3>C · Training</h3>
+      <p style="font-size:9pt;margin:0" class="muted">Structured training and documentation that help NLR technical staff get up to speed on Sienna and stay there.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:15px">What we think success looks like</h3>
+  <ul class="clean">
+    <li><strong>Capabilities advanced, not just maintained.</strong> New and extended models that hold up under review and testing and merge cleanly into the Sienna codebase.</li>
+    <li><strong>Predictable delivery.</strong> Well-scoped deliverables on agreed timelines, with results that can be reproduced and checked.</li>
+    <li><strong>Staff enablement.</strong> NLR engineers and analysts who can build, run and extend Sienna studies on their own.</li>
+    <li><strong>Low coordination cost.</strong> A team that already works in Sienna, Julia, and the open-source workflow.</li>
+  </ul>
+
+  <div class="callout violet" style="margin-top:8px">
+    <div class="ct">Alignment with NLR's work</div>
+    Our reference project covers the same study types NLR runs for energy authorities and system operators: operations
+    simulation, capacity planning, and power-flow and congestion analysis. We can contribute to applied engagements, not
+    only to the library internals.
+  </div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>NLR Sienna Subcontract</span></div>
+</section>
+
+<!-- ============================ P4 — COMPLIANCE MATRIX ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">2 · Compliance Matrix</p>
+    <h2 class="sec">Required capabilities and how we meet them</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p class="muted" style="margin-bottom:9px">
+    Each required capability from the Statement of Need is addressed below, with the evidence that supports it. The detail
+    is in §4, our reference project.
+  </p>
+
+  <table class="tbl matrix">
+    <thead><tr><th style="width:30%">Required capability</th><th>Ultra Tech response &amp; evidence</th><th style="width:8%">Meets</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="req">Demonstrated expertise in Sienna architecture (PowerSystems.jl, PowerSimulations.jl &amp; related)</td>
+        <td class="ev">We built a full platform integrating PowerSystems, PowerSimulations, PowerFlows and PowerNetworkMatrices: a typed system driven through operations and power-flow analysis.</td>
+        <td><span class="chk">✓</span></td>
+      </tr>
+      <tr>
+        <td class="req">Proficiency in scientific computing in Julia</td>
+        <td class="ev">A clean, idiomatic Julia package: module structure, multiple dispatch, reproducible <span class="mono">Project.toml</span> environments, typed APIs and docstrings.</td>
+        <td><span class="chk">✓</span></td>
+      </tr>
+      <tr>
+        <td class="req">Developing &amp; testing optimization-based simulation models</td>
+        <td class="ev">Mixed-integer unit commitment, a sequential UC&#8594;ED simulation with feedforwards, and a JuMP multi-period expansion model, solved with HiGHS and backed by a test suite.</td>
+        <td><span class="chk">✓</span></td>
+      </tr>
+      <tr>
+        <td class="req">Open-source practices: version control, CI/CD, collaborative code review</td>
+        <td class="ev">GitHub Actions across OS and version matrices, plus pipeline, web, docs and format jobs; CODEOWNERS review, PR/issue templates, Dependabot, and semantic versioning.</td>
+        <td><span class="chk">✓</span></td>
+      </tr>
+      <tr>
+        <td class="req">Deliver structured technical training &amp; documentation</td>
+        <td class="ev">A Diátaxis-organized Documenter.jl site and a six-module, exercise-driven curriculum with capstone, schedules and an assessment rubric.</td>
+        <td><span class="chk">✓</span></td>
+      </tr>
+      <tr>
+        <td class="req">Responsive technical advisory within defined timelines &amp; deliverable structures</td>
+        <td class="ev">Our modular architecture and regenerable result set make discrete, scoped, fast-turnaround deliverables practical. This is the basis of our advisory model (§3, Service Line B).</td>
+        <td><span class="chk">✓</span></td>
+      </tr>
+      <tr>
+        <td class="req">Familiarity with grid planning, operations simulation &amp; capacity expansion</td>
+        <td class="ev">Three coupled studies: production-cost operations, network power flow, and long-term capacity expansion, on a single shared system.</td>
+        <td><span class="chk">✓</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="stats" style="margin-top:6px">
+    <div class="stat"><div class="v">7 / 7</div><div class="l">Required capabilities addressed</div><div class="s">each with supporting evidence</div></div>
+    <div class="stat"><div class="v">Day 1</div><div class="l">Sienna-fluent from kickoff</div><div class="s">little platform ramp-up</div></div>
+    <div class="stat"><div class="v">3</div><div class="l">Service lines covered</div><div class="s">build, advise, train</div></div>
+  </div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>NLR Sienna Subcontract</span></div>
+</section>
+
+<!-- ============================ P5 — APPROACH A ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">3 · Technical Approach, Service Line A</p>
+    <h2 class="sec">Sienna software development</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p>
+    We develop on Sienna the way the platform is maintained: small, reviewable, well-tested changes that integrate cleanly.
+    For any development task, our work follows the same cycle we used on our own platform.
+  </p>
+
+  <div class="phase"><div class="num">1</div><div><div class="pt">Scope &amp; design</div><div class="pd">Turn the objective into a concrete spec, identify the affected packages and data model, and agree acceptance criteria with NLR.</div></div></div>
+  <div class="phase"><div class="num">2</div><div><div class="pt">Implement on a branch</div><div class="pd">Idiomatic Julia with typed APIs and docstrings, new optimization logic written against PowerSimulations or JuMP as appropriate.</div></div></div>
+  <div class="phase"><div class="num">3</div><div><div class="pt">Test &amp; validate</div><div class="pd">Unit tests for the new behavior, checks against reference results, and a green CI run across the OS and version matrix before review.</div></div></div>
+  <div class="phase"><div class="num">4</div><div><div class="pt">Review &amp; merge</div><div class="pd">A pull request through NLR's review process, addressing feedback, with documentation and the changelog updated alongside the code.</div></div></div>
+
+  <div class="figure framed" style="margin-top:8px">
+    <img src="assets/shot-operations.png" alt="Operations modeling output"/>
+    <div class="cap"><span class="fig-tag">Representative work</span> &nbsp; Production-cost operations our team implemented on PowerSimulations.jl, a sequential UC&#8594;ED simulation with feedforwards. This is the kind of model development this service line covers.</div>
+  </div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>NLR Sienna Subcontract</span></div>
+</section>
+
+<!-- ============================ P6 — APPROACH B & C ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">3 · Technical Approach, Service Lines B &amp; C</p>
+    <h2 class="sec">Technical advisory &amp; training</h2>
+    <div class="bar"></div>
+  </div>
+
+  <h3>Service Line B, technical advisory</h3>
+  <p style="margin-bottom:7px">
+    We provide guidance within defined timelines and deliverable structures. Each advisory request is logged, scoped to a
+    clear output, and returned within an agreed turnaround. Typical work includes:
+  </p>
+  <div class="cols-2">
+    <ul class="clean" style="font-size:9.3pt">
+      <li><strong>Modeling guidance</strong> on formulation choices, device and network models, and solver configuration.</li>
+      <li><strong>Design reviews</strong> of architecture and approach for NLR-led model work.</li>
+    </ul>
+    <ul class="clean" style="font-size:9.3pt">
+      <li><strong>Troubleshooting</strong> of simulation, convergence or performance issues.</li>
+      <li><strong>Results review</strong> to sanity-check and interpret study outputs.</li>
+    </ul>
+  </div>
+
+  <div class="hr"></div>
+
+  <h3>Service Line C, training &amp; enablement</h3>
+  <p style="margin-bottom:7px">
+    We deliver a structured, hands-on curriculum that teaches the Sienna stack through working code, with exercises,
+    checkpoints and a capstone. It runs as a 3-day instructor-led intensive or a self-paced track, and it leaves staff
+    with documentation they keep.
+  </p>
+  <table class="tbl">
+    <thead><tr><th>Module</th><th>Outcome for NLR staff</th></tr></thead>
+    <tbody>
+      <tr><td class="req">M1 · Julia &amp; Sienna ecosystem</td><td>Productive in the toolchain; can map the stack to a real project.</td></tr>
+      <tr><td class="req">M2 · PowerSystems.jl data model</td><td>Build a system from data, including fleet, network and time series.</td></tr>
+      <tr><td class="req">M3 · Production-cost simulation</td><td>Configure and run UC&#8594;ED simulations with feedforwards.</td></tr>
+      <tr><td class="req">M4 · Power flow &amp; PTDF</td><td>Compute DC/AC flow, screen congestion, relate it to prices.</td></tr>
+      <tr><td class="req">M5 · Capacity expansion (JuMP)</td><td>Read and modify a multi-period investment model.</td></tr>
+      <tr><td class="req">M6 · Analytics &amp; reproducibility</td><td>Extract analytics and regenerate results reproducibly.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><div class="ct">Tailored to NLR</div>Modules and exercises can be retargeted to NLR's own systems and projects, so the training carries over directly to live work.</div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>NLR Sienna Subcontract</span></div>
+</section>
+
+<!-- ============================ P7 — RELEVANT EXPERIENCE (3.2) ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">4 · Capabilities &amp; Relevant Experience</p>
+    <h2 class="sec">Experience with similar projects, including government</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p style="margin-bottom:6px">
+    Ultra&nbsp;Tech has delivered work of similar scope, size, and complexity for both government and commercial clients.
+    Representative engagements appear below, each summarized with the client, period, our role, and the outcome so NLR can
+    judge relevance. Government experience is identified separately, per §3.2.
+  </p>
+  <p class="note" style="margin:0 0 9px;color:#8a5300">
+    Highlighted fields are to be completed with the actual project details before submission.
+  </p>
+
+  <div class="expcard">
+    <div class="eh"><span class="et">Government engagement</span><span class="badge">Government · Fed / State / Local</span></div>
+    <div class="eb">
+      <div class="erow"><span class="k">Client / agency</span><span class="vv"><span class="fillin">[Agency name, and whether Federal, State, or Local]</span></span></div>
+      <div class="erow"><span class="k">Period · role</span><span class="vv"><span class="fillin">[Start to end]</span> &nbsp;·&nbsp; <span class="fillin">[Prime or subcontractor]</span></span></div>
+      <div class="erow"><span class="k">Scope &amp; relevance</span><span class="vv"><span class="fillin">[What you delivered: the power-systems / Julia / optimization / Sienna work, and why it is comparable in scope, size and complexity to this engagement]</span></span></div>
+      <div class="erow"><span class="k">Outcome</span><span class="vv"><span class="fillin">[Result delivered and any measurable impact]</span></span></div>
+      <div class="erow"><span class="k">Reference</span><span class="vv"><span class="fillin">[Contact name, title, email / phone]</span></span></div>
+    </div>
+  </div>
+
+  <div class="expcard">
+    <div class="eh"><span class="et">Commercial / industry engagement</span><span class="badge com">Commercial</span></div>
+    <div class="eb">
+      <div class="erow"><span class="k">Client</span><span class="vv"><span class="fillin">[Company / organization name]</span></span></div>
+      <div class="erow"><span class="k">Period · role</span><span class="vv"><span class="fillin">[Start to end]</span> &nbsp;·&nbsp; <span class="fillin">[Prime or subcontractor]</span></span></div>
+      <div class="erow"><span class="k">Scope &amp; relevance</span><span class="vv"><span class="fillin">[Scope of the work and its relevance to scientific computing, optimization, or energy-systems modeling]</span></span></div>
+      <div class="erow"><span class="k">Outcome</span><span class="vv"><span class="fillin">[Result delivered]</span></span></div>
+      <div class="erow"><span class="k">Reference</span><span class="vv"><span class="fillin">[Contact name, title, email / phone]</span></span></div>
+    </div>
+  </div>
+
+  <p class="note" style="margin-top:2px">Additional references and project summaries available on request. Our self-funded reference platform (§5) demonstrates the same capabilities in code.</p>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>NLR Sienna Subcontract</span></div>
+</section>
+
+<!-- ============================ P8 — REFERENCE PROJECT ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">5 · Reference Project</p>
+    <h2 class="sec">An end-to-end platform on the Sienna stack</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p>
+    The Ultra&nbsp;Tech Sienna Reference Platform is the system our engineers <strong>Waleed</strong> and
+    <strong>Kamran</strong> built to show full-stack Sienna capability. One canonical 12-bus, three-zone system
+    (~10.1&nbsp;GW) runs through three coupled studies, and the results can be regenerated from source. We developed it on
+    our own initiative as a capability demonstrator; it was not performed under contract for a third party. A companion
+    dossier accompanies this proposal.
+  </p>
+
+  <div class="cols-2">
+    <div class="figure framed"><img src="assets/shot-powerflow.png" alt="Power flow congestion"/><div class="cap"><span class="fig-tag">Power flow</span> &nbsp; PTDF and DC/AC analysis: the binding interties and the price separation they cause.</div></div>
+    <div class="figure framed"><img src="assets/shot-expansion.png" alt="Capacity expansion"/><div class="cap"><span class="fig-tag">Capacity expansion</span> &nbsp; The "Net-Zero by 2045" scenario: build-out and emissions glide to zero by 2046, $19.1B NPV.</div></div>
+  </div>
+
+  <table class="tbl" style="margin-top:4px">
+    <thead><tr><th>Study</th><th>Sienna engine</th><th>Representative result</th></tr></thead>
+    <tbody>
+      <tr><td class="req">Production-cost operations</td><td class="mono">PowerSimulations.jl</td><td>40.6 TWh served, 34% renewable / 61% carbon-free, $34.76/MWh avg</td></tr>
+      <tr><td class="req">Capacity expansion</td><td class="mono">JuMP</td><td>$19.1B NPV, coal retired 2034, 9.2 to 0 MtCO₂ by 2046</td></tr>
+      <tr><td class="req">Network power flow</td><td class="mono">PowerFlows.jl</td><td>2 of 3 interties bind, Coast $69.38 vs Highlands $35.69</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout violet"><div class="ct">Why it is relevant here</div>The study types NLR delivers to energy authorities and system operators (operations, planning, and congestion analysis) are exactly what this project implements, tests, documents, and teaches.</div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>NLR Sienna Subcontract</span></div>
+</section>
+
+<!-- ============================ P8 — STAFFING & MANAGEMENT ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">6 · Key Personnel &amp; 7 · Management Approach</p>
+    <h2 class="sec">Staffing and how we deliver</h2>
+    <div class="bar"></div>
+  </div>
+
+  <div class="cols-2">
+    <div class="person">
+      <div class="avatar">W</div>
+      <div><div class="nm">Waleed</div><div class="ro">Sienna Modeling &amp; Optimization Lead</div>
+      <div style="font-size:8.8pt;color:var(--muted)">PowerSystems modeling, PowerSimulations UC&#8594;ED operations, and the JuMP capacity-expansion model. Leads model development and validation.</div></div>
+    </div>
+    <div class="person">
+      <div class="avatar">K</div>
+      <div><div class="nm">Kamran</div><div class="ro">Software, Analytics &amp; Delivery Lead</div>
+      <div style="font-size:8.8pt;color:var(--muted)">Power-flow analysis, the analytics and reproducibility layer, CI/CD, results tooling, and the documentation and training. Leads engineering delivery.</div></div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:6px">Full names, résumés and credentials available on request. The core team can be scaled with additional Ultra&nbsp;Tech engineers as scope and timelines require.</div>
+
+  <div class="hr"></div>
+
+  <h3>Management approach</h3>
+  <div class="cols-2" style="margin-top:4px">
+    <div class="card soft">
+      <h4>Milestone-based delivery</h4>
+      <ul class="clean" style="font-size:9pt"><li>Each task order broken into scoped deliverables with acceptance criteria.</li><li>Regular check-ins and a shared backlog for visibility.</li></ul>
+    </div>
+    <div class="card soft">
+      <h4>Responsiveness within defined timelines</h4>
+      <ul class="clean" style="font-size:9pt"><li>Advisory requests logged, triaged, and returned within agreed turnarounds.</li><li>A clear escalation path for time-critical project needs.</li></ul>
+    </div>
+    <div class="card soft">
+      <h4>Quality assurance</h4>
+      <ul class="clean" style="font-size:9pt"><li>Unit tests, CI across OS and versions, and deterministic, reproducible outputs.</li><li>Peer code review before anything merges.</li></ul>
+    </div>
+    <div class="card soft">
+      <h4>Version control &amp; collaboration</h4>
+      <ul class="clean" style="font-size:9pt"><li>Work on branches, delivered by pull request into NLR's workflow.</li><li>Documentation and changelog kept current with the code.</li></ul>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:8px"><div class="ct">On risk</div>The usual risk on Sienna work, time spent learning the stack, is largely behind us. Our team has already built a comparable platform from end to end.</div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>NLR Sienna Subcontract</span></div>
+</section>
+
+<!-- ============================ P9 — WHY US & NEXT STEPS ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">8 · Why Ultra Tech &amp; Next Steps</p>
+    <h2 class="sec">A partner already fluent in Sienna</h2>
+    <div class="bar"></div>
+  </div>
+
+  <div class="cols-3">
+    <div class="card tint"><div class="icn">◆</div><h4>Shown, not just claimed</h4><p style="font-size:9pt;margin:0" class="muted">A real, end-to-end platform on the Sienna stack that NLR can inspect.</p></div>
+    <div class="card tint"><div class="icn">↻</div><h4>Reproducible quality</h4><p style="font-size:9pt;margin:0" class="muted">Deterministic regeneration, unit tests and CI let NLR verify what we deliver.</p></div>
+    <div class="card tint"><div class="icn">✎</div><h4>Build, advise, train</h4><p style="font-size:9pt;margin:0" class="muted">One team covers all three service lines, with a ready curriculum for staff enablement.</p></div>
+  </div>
+
+  <h3 style="margin-top:16px">Assumptions</h3>
+  <ul class="clean" style="font-size:9.2pt">
+    <li>Scope, deliverables and timelines are set per task order under the subcontract.</li>
+    <li>NLR provides repository access and review participation for development work.</li>
+    <li>Commercial terms (rates, level of effort, and period of performance) are finalized with NLR.</li>
+  </ul>
+
+  <h3 style="margin-top:10px">Next steps</h3>
+  <div class="phase"><div class="num">1</div><div><div class="pt">Capability review</div><div class="pd">Walk NLR through the platform and the accompanying dossier.</div></div></div>
+  <div class="phase"><div class="num">2</div><div><div class="pt">Scoping session</div><div class="pd">Pick an initial task order: a development item, an advisory need, or a training cohort.</div></div></div>
+  <div class="phase"><div class="num">3</div><div><div class="pt">Kickoff</div><div class="pd">Finalize terms and begin delivery against agreed milestones.</div></div></div>
+
+  <div class="hr" style="margin-top:14px"></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div>
+      <div style="font-weight:800;color:var(--ink);font-size:12pt">Ultra Tech LLC</div>
+      <div class="muted" style="font-size:9pt">Scientific Computing &amp; Energy Systems Engineering</div>
+      <div class="muted" style="font-size:9pt;margin-top:3px">We look forward to supporting NLR's work on Sienna.</div>
+    </div>
+    <div class="kv" style="text-align:right">
+      <span class="k">Contact</span><span class="v">info@ultratechteam.com</span>
+      <span class="k">Date</span><span class="v">15 June 2026</span>
+      <span class="k">Valid</span><span class="v">90 days</span>
+    </div>
+  </div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>NLR Sienna Subcontract</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+# --- Julia ---
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+/Manifest.toml
+/docs/Manifest.toml
+/docs/build/
+deps/deps.jl
+.julia/
+
+# Simulation scratch output (keep committed results/*.json)
+/results/*_pcm/
+/results/**/simulation_files/
+*.tmp
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# --- Node / web ---
+node_modules/
+web/node_modules/
+web/dist/
+web/.vite/
+*.tsbuildinfo
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+.playwright-mcp/

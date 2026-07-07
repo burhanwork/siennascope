@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ultra Tech LLC: Sienna Platform Capability</title>
+<link rel="stylesheet" href="assets/doc.css"/>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="page cover">
+  <div class="cover-inner">
+    <div class="grid-lines"></div>
+    <div class="cover-top">
+      <img src="assets/ultratech-logo-light.svg" alt="Ultra Tech LLC"/>
+      <span class="cover-badge">Capability &amp; Reference Project</span>
+    </div>
+
+    <div class="cover-mid">
+      <div class="kick">Scientific Computing · Energy Systems Modeling</div>
+      <h1>Power-systems modeling on<br/>the <span class="accent">Sienna</span> stack, end to end.</h1>
+      <div class="sub">
+        This dossier walks through the Ultra&nbsp;Tech Sienna Reference Platform, a working system our team built on
+        <strong style="color:#cfe6fa">PowerSystems.jl</strong>, <strong style="color:#cfe6fa">PowerSimulations.jl</strong>
+        and <strong style="color:#cfe6fa">PowerFlows.jl</strong>. It carries one transmission system through
+        production-cost operations, capacity expansion, and network power flow. Those are the same studies NLR's work calls for.
+      </div>
+      <div class="rule"></div>
+
+      <div class="cover-meta">
+        <div class="mrow"><span class="ml">Prepared for</span><span class="mv">National Laboratory of the Rockies (NLR)</span></div>
+        <div class="mrow"><span class="ml">Subject</span><span class="mv">Sienna development · advisory · training</span></div>
+        <div class="mrow"><span class="ml">Prepared by</span><span class="mv">Ultra Tech LLC</span></div>
+        <div class="mrow"><span class="ml">Date</span><span class="mv">15 June 2026</span></div>
+      </div>
+
+      <div class="cover-chips">
+        <span class="mono">PowerSystems.jl</span>
+        <span class="mono">PowerSimulations.jl</span>
+        <span class="mono">PowerFlows.jl</span>
+        <span class="mono">PowerNetworkMatrices.jl</span>
+        <span class="mono">JuMP · HiGHS</span>
+        <span>Julia 1.10 / 1.11</span>
+        <span>GitHub Actions CI</span>
+        <span>Documenter.jl</span>
+      </div>
+    </div>
+
+    <div class="cover-foot">
+      <span>Ultra Tech LLC</span>
+      <span>ultratechteam.com</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ P2 — EXEC SUMMARY ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">Executive Summary</p>
+    <h2 class="sec">We have already built this kind of work</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p class="lead">
+    Ultra&nbsp;Tech LLC builds scientific-computing software for energy systems. Instead of describing our Sienna
+    experience in the abstract, we point to something we actually built: the Ultra&nbsp;Tech Sienna Reference Platform,
+    which our engineers Waleed and Kamran developed to put the full Sienna stack to work on a realistic system.
+  </p>
+
+  <p>
+    The platform is a typed Julia package built on <span class="mono" style="color:var(--cyan)">PowerSystems.jl</span>,
+    <span class="mono" style="color:var(--cyan)">PowerSimulations.jl</span> and
+    <span class="mono" style="color:var(--cyan)">PowerFlows.jl</span>. It includes a mixed-integer unit-commitment model,
+    a JuMP capacity-expansion model, AC/DC power-flow analysis, a continuous-integration pipeline, a Documenter.jl site,
+    and a hands-on training curriculum. We developed it on our own initiative to demonstrate the platform from end to end;
+    it was not performed under contract for a third party. The figures in this dossier are generated from source and trace
+    to a single shared dataset, so anyone can regenerate them.
+  </p>
+
+  <div class="stats" style="margin-top:6px">
+    <div class="stat"><div class="v">3</div><div class="l">Coupled Sienna studies</div><div class="s">operations, expansion, power flow</div></div>
+    <div class="stat"><div class="v">4</div><div class="l">Sienna packages exercised</div><div class="s">PowerSystems to PowerNetworkMatrices</div></div>
+    <div class="stat"><div class="v">7 / 7</div><div class="l">Required capabilities addressed</div><div class="s">six shown in code, advisory by method</div></div>
+  </div>
+
+  <div class="callout" style="margin-top:13px">
+    <div class="ct">Why this matters for NLR</div>
+    Every capability in your Statement of Need maps to something concrete in this project: Sienna integration, idiomatic
+    Julia, optimization models, CI/CD, and documentation and training. In practice, our team would start already fluent in
+    the platform and its workflows, with very little ramp-up.
+  </div>
+
+  <h3 style="margin-top:13px">What this document covers</h3>
+  <div class="toc" style="margin-top:4px">
+    <a><span><span class="tnum">01</span><span class="tn">The reference platform</span> <span class="td">architecture &amp; data flow</span></span><span class="tp">p.3</span></a>
+    <a><span><span class="tnum">02</span><span class="tn">The reference system</span> <span class="td">Tri-Regional Interconnection</span></span><span class="tp">p.4</span></a>
+    <a><span><span class="tnum">03</span><span class="tn">Study 1, production-cost operations</span> <span class="td">UC&#8594;ED simulation</span></span><span class="tp">p.5</span></a>
+    <a><span><span class="tnum">04</span><span class="tn">Study 2, capacity expansion</span> <span class="td">multi-period investment model</span></span><span class="tp">p.6</span></a>
+    <a><span><span class="tnum">05</span><span class="tn">Study 3, network power flow</span> <span class="td">AC/DC + PTDF congestion</span></span><span class="tp">p.7</span></a>
+    <a><span><span class="tnum">06</span><span class="tn">Engineering &amp; open-source practice</span> <span class="td">version control, CI/CD, review</span></span><span class="tp">p.8</span></a>
+    <a><span><span class="tnum">07</span><span class="tn">Documentation &amp; training</span> <span class="td">Diátaxis docs + curriculum</span></span><span class="tp">p.9</span></a>
+    <a><span><span class="tnum">08</span><span class="tn">Requirements traceability</span> <span class="td">need to evidence</span></span><span class="tp">p.10</span></a>
+    <a><span><span class="tnum">09</span><span class="tn">The team &amp; engagement readiness</span></span><span class="tp">p.11</span></a>
+  </div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>Sienna Platform Capability</span></div>
+</section>
+
+<!-- ============================ P3 — THE PLATFORM ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">01 · The Reference Platform</p>
+    <h2 class="sec">One system, three studies</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p>
+    The platform walks a complete modeling workflow on the Sienna ecosystem. We take a single transmission system and run
+    it through the three studies grid planners and operators rely on, then surface the results in an interactive studio
+    that anyone can regenerate from source.
+  </p>
+
+  <div class="figure framed">
+    <img src="assets/shot-hero.png" alt="The Ultra Tech Sienna Reference Platform results studio"/>
+    <div class="cap"><span class="fig-tag">Figure 1</span> &nbsp; The results studio. A 12-bus, three-zone reference system runs through three Sienna studies, and every figure can be regenerated from one shared dataset.</div>
+  </div>
+
+  <div class="cols-12-5" style="margin-top:4px">
+    <div>
+      <h3>Two implementations, one dataset</h3>
+      <p style="margin-bottom:7px">
+        The Julia package on the Sienna stack is the authoritative modeling code. Next to it, we wrote a small,
+        dependency-light Python pipeline that reads the same dataset and generates the published analytics, so results can
+        be regenerated and cross-checked even without a Julia toolchain. Keeping a second path honest is a habit that pays
+        off on real projects.
+      </p>
+      <ul class="clean">
+        <li><strong>The Julia package</strong> builds a real <span class="mono">PowerSystems.System</span>, runs mixed-integer unit commitment, a sequential UC&#8594;ED simulation, a JuMP expansion model, and <span class="mono">PowerFlows.jl</span> analysis.</li>
+        <li><strong>The pipeline</strong> is a deterministic, seeded Python re-implementation that regenerates the published analytics anywhere Python runs.</li>
+        <li><strong>The studio</strong> is a Vite + React + TypeScript app that renders the exported results.</li>
+      </ul>
+    </div>
+    <div class="card soft">
+      <h4>Data &amp; engine flow</h4>
+      <div class="mono" style="font-size:8.2pt;line-height:1.8;color:#33536e;margin-top:6px">
+        data/raw/*.csv<br/>
+        &nbsp;&nbsp;│ &nbsp;<span style="color:#8595a8">single source of truth</span><br/>
+        &nbsp;&nbsp;├─▶ <span style="color:var(--violet)">Julia package</span> &nbsp;<span style="color:#8595a8">(Sienna)</span><br/>
+        &nbsp;&nbsp;└─▶ <span style="color:var(--cyan)">pipeline</span> &nbsp;<span style="color:#8595a8">(Python · LP)</span><br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼<br/>
+        &nbsp;&nbsp;results/*.json<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼<br/>
+        &nbsp;&nbsp;results studio <span style="color:#8595a8">(React)</span>
+      </div>
+      <div class="hr"></div>
+      <div class="kv">
+        <span class="k">Language</span><span class="v">Julia 1.10 / 1.11</span>
+        <span class="k">License</span><span class="v">BSD-3-Clause</span>
+        <span class="k">Version</span><span class="v">1.0.0</span>
+        <span class="k">Engines</span><span class="v">Julia/Sienna + Python</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tags" style="margin-top:8px">
+    <span class="tag mono">src/systems</span><span class="tag mono">src/operations</span><span class="tag mono">src/expansion</span>
+    <span class="tag mono">src/powerflow</span><span class="tag mono">src/analytics</span><span class="tag mono">test/</span>
+    <span class="tag mono">docs/</span><span class="tag mono">training/</span><span class="tag mono">.github/workflows</span>
+  </div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>Sienna Platform Capability</span></div>
+</section>
+
+<!-- ============================ P4 — THE SYSTEM ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">02 · The Reference System</p>
+    <h2 class="sec">A three-zone interconnection, built in PowerSystems.jl</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p>
+    Every study runs on the Tri-Regional Interconnection, a compact but realistic 230&nbsp;kV network we construct in code
+    as a typed <span class="mono">PowerSystems.System</span>: areas, buses, branches, loads, a full thermal, renewable,
+    hydro and storage fleet, and hourly demand and renewable-availability time series. It is a synthetic teaching system,
+    sized to stay readable while still behaving like a real grid.
+  </p>
+
+  <div class="figure framed">
+    <img src="assets/shot-system.png" alt="Transmission network and installed capacity"/>
+    <div class="cap"><span class="fig-tag">Figure 2</span> &nbsp; The Tri-Regional network and installed fleet, drawn from the exported system model. Coast is the load center, Desert is a solar exporter, and Highlands is a hydro and wind hub; three interties connect them.</div>
+  </div>
+
+  <div class="cols-3" style="margin-top:4px">
+    <div class="card soft">
+      <h4>Topology</h4>
+      <div class="kv" style="margin-top:4px">
+        <span class="k">Buses</span><span class="v">12</span>
+        <span class="k">Branches</span><span class="v">17 (14 line, 3 tie)</span>
+        <span class="k">Zones</span><span class="v">3 areas</span>
+        <span class="k">Base</span><span class="v">230 kV · 100 MVA</span>
+      </div>
+    </div>
+    <div class="card soft">
+      <h4>Fleet</h4>
+      <div class="kv" style="margin-top:4px">
+        <span class="k">Generators</span><span class="v">27 units</span>
+        <span class="k">Storage</span><span class="v">3 battery fleets</span>
+        <span class="k">Installed</span><span class="v">~10.1 GW</span>
+        <span class="k">Tech</span><span class="v">nuclear to solar + BESS</span>
+      </div>
+    </div>
+    <div class="card soft">
+      <h4>Horizon</h4>
+      <div class="kv" style="margin-top:4px">
+        <span class="k">Reference</span><span class="v">2026</span>
+        <span class="k">Planning</span><span class="v">2026 to 2046</span>
+        <span class="k">Time series</span><span class="v">8,760 h</span>
+        <span class="k">Forecast</span><span class="v">24 h deterministic</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout violet" style="margin-top:12px">
+    <div class="ct">Built from data, the idiomatic way</div>
+    The builder maps the dataset's technology labels to Sienna prime movers and fuels, turns heat-rate times fuel-price
+    into <span class="mono">ThermalGenerationCost</span> fuel curves, normalizes limits to each device's base power, and
+    attaches <span class="mono">SingleTimeSeries</span> profiles, transforming them into the 24-hour deterministic
+    forecasts the simulation needs. This is the everyday modeling work NLR's projects depend on.
+    &nbsp;<span class="mono" style="color:var(--violet)">src/systems/build_system.jl</span>
+  </div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>Sienna Platform Capability</span></div>
+</section>
+
+<!-- ============================ P5 — STUDY 1 ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">03 · Study 1, Production-cost Operations</p>
+    <h2 class="sec">Unit commitment to economic dispatch, in PowerSimulations.jl</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p>
+    The operations study is a standard production-cost setup. A daily unit-commitment model passes its commitment
+    decisions to an hourly economic-dispatch model through a <span class="mono">SemiContinuousFeedforward</span>, and the
+    days are chained together with an <span class="mono">InterProblemChronology</span>. This is the engine behind the
+    dispatch, price and emissions views.
+  </p>
+
+  <div class="figure framed">
+    <img src="assets/shot-operations.png" alt="Production cost operations dashboard"/>
+    <div class="cap"><span class="fig-tag">Figure 3</span> &nbsp; Hourly dispatch across a weather year, generation mix, capacity factors, and price/load duration curves. The simulation is implemented in PowerSimulations.jl; the annual figures shown here are generated by the deterministic pipeline over the full 8,760-hour year.</div>
+  </div>
+
+  <div class="cols-12-5" style="margin-top:2px">
+    <div>
+      <h3>Annual results</h3>
+      <div class="stats" style="grid-template-columns:1fr 1fr;gap:9px">
+        <div class="stat"><div class="v">40.6<span class="u">TWh</span></div><div class="l">Demand served</div><div class="s">peak 6.5 GW, load factor 71%</div></div>
+        <div class="stat"><div class="v">34<span class="u">%</span></div><div class="l">Renewable share</div><div class="s">61% carbon-free with nuclear</div></div>
+        <div class="stat"><div class="v">9.67<span class="u">Mt</span></div><div class="l">CO₂ emissions</div><div class="s">238 kg/MWh intensity</div></div>
+        <div class="stat"><div class="v">$34.76</div><div class="l">Avg. energy price</div><div class="s">no unserved energy, no curtailment</div></div>
+      </div>
+    </div>
+    <div class="card tint">
+      <h4>How it is built</h4>
+      <ul class="clean" style="margin-top:5px;font-size:9.2pt">
+        <li>Separate UC and ED <span class="mono">ProblemTemplate</span>s with explicit device formulations.</li>
+        <li><span class="mono">ThermalStandardUnitCommitment</span> in UC; <span class="mono">ThermalStandardDispatch</span> in ED, linked by the feedforward.</li>
+        <li>Renewables, run-of-river hydro and storage co-optimized.</li>
+        <li>HiGHS solves the MILP at a 1% relative gap.</li>
+        <li><span class="mono">test/test_operations.jl</span> checks template construction in CI, with a full-simulation smoke test you can opt into.</li>
+      </ul>
+      <div class="note" style="margin-top:6px">src/operations/production_cost.jl</div>
+    </div>
+  </div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>Sienna Platform Capability</span></div>
+</section>
+
+<!-- ============================ P6 — STUDY 2 ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">04 · Study 2, Capacity Expansion</p>
+    <h2 class="sec">Multi-period investment planning in JuMP</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p>
+    The expansion study decides what to build and retire from 2026 to 2046. It co-optimizes new generation and storage
+    with representative-day operations under a CO₂ cap that ratchets down to zero and a firm-capacity reserve constraint.
+    We wrote it directly in <span class="mono">JuMP</span>, on the same canonical fleet and dataset that drives the rest of
+    the platform.
+  </p>
+
+  <div class="figure framed">
+    <img src="assets/shot-expansion.png" alt="Capacity expansion build-out and emissions glide path"/>
+    <div class="cap"><span class="fig-tag">Figure 4</span> &nbsp; The platform's "Net-Zero by 2045" scenario: capacity build-out and the emissions glide path against a declining cap, reaching zero by the final 2046 period, with plan economics (net present value, demand growth, reserve margin).</div>
+  </div>
+
+  <div class="cols-3" style="margin-top:2px">
+    <div class="stat"><div class="v">$19.1<span class="u">B</span></div><div class="l">Net present value</div><div class="s">discounted 2026 to 2046 plan</div></div>
+    <div class="stat"><div class="v">9.2&#8594;0<span class="u">Mt</span></div><div class="l">Emissions glide</div><div class="s">net-zero by 2046, the final period</div></div>
+    <div class="stat"><div class="v">2034</div><div class="l">Coal retirement</div><div class="s">reserve margin held at or above 15%</div></div>
+  </div>
+
+  <div class="cols-2" style="margin-top:12px">
+    <div class="card soft">
+      <h4>Decision &amp; operations variables</h4>
+      <ul class="clean" style="font-size:9.1pt;margin-top:4px">
+        <li>Per-technology, per-period <span class="mono">build</span> variables with cumulative-capacity tracking.</li>
+        <li>Hourly dispatch over representative days: existing thermal, new gas, renewables, storage charge and discharge, and priced unserved energy.</li>
+      </ul>
+    </div>
+    <div class="card soft">
+      <h4>Constraints &amp; objective</h4>
+      <ul class="clean" style="font-size:9.1pt;margin-top:4px">
+        <li>Power balance, capacity limits, and daily storage energy neutrality.</li>
+        <li>A planning reserve margin (firm capacity at least peak times 1.15) and a ratcheting CO₂ cap.</li>
+        <li>Objective: net present value of annualized capex (capital-recovery factor) plus fixed O&amp;M, operating cost, and penalties.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" style="margin-top:8px">src/expansion/capacity_expansion.jl, unit-tested by test/test_expansion.jl (runs in CI). The 9.67 Mt operations figure is a full 8,760-hour accounting; the expansion plan's 9.2 Mt base uses representative-day accounting.</div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>Sienna Platform Capability</span></div>
+</section>
+
+<!-- ============================ P7 — STUDY 3 ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">05 · Study 3, Network Power Flow</p>
+    <h2 class="sec">AC/DC power flow and PTDF congestion, in PowerFlows.jl</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p>
+    The power-flow study computes the PTDF matrix, DC branch flows and per-branch loadings, and a full AC solution for
+    bus voltages. From there it screens for binding interties and the price separation they create, using
+    <span class="mono">PowerFlows.jl</span> and <span class="mono">PowerNetworkMatrices.jl</span>.
+  </p>
+
+  <div class="figure framed">
+    <img src="assets/shot-powerflow.png" alt="Network-constrained prices and congestion"/>
+    <div class="cap"><span class="fig-tag">Figure 5</span> &nbsp; Network-constrained locational prices. At peak, two of the three interties bind (shown in red), separating cheap Highlands generation from the import-constrained Coast. This is congestion pricing.</div>
+  </div>
+
+  <div class="cols-12-5" style="margin-top:2px">
+    <div>
+      <div class="callout">
+        <div class="ct">Congestion drives the price split</div>
+        At peak, the Desert-to-Highlands and Highlands-to-Coast interties are fully loaded. That holds the Highlands zonal
+        price at <strong>$35.69/MWh</strong> while the Coast clears at <strong>$69.38/MWh</strong>, a
+        <span class="bignum">$33.69/MWh</span> spread the model traces directly to those two corridors.
+      </div>
+    </div>
+    <div class="card tint">
+      <h4>How it is built</h4>
+      <ul class="clean" style="font-size:9.1pt;margin-top:5px">
+        <li><span class="mono">PTDF(sys)</span> sensitivity matrix.</li>
+        <li><span class="mono">solve_powerflow(DCPowerFlow(), sys)</span> for flows and loadings.</li>
+        <li><span class="mono">solve_powerflow(ACPowerFlow(), sys)</span> for bus voltages.</li>
+        <li>Congestion screen at 98.5% loading or above, plus line-utilization helpers.</li>
+        <li><span class="mono">test/test_powerflow.jl</span> checks PTDF construction in CI, with a DC/AC solve smoke test you can opt into.</li>
+      </ul>
+      <div class="note" style="margin-top:6px">src/powerflow/power_flow.jl</div>
+    </div>
+  </div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>Sienna Platform Capability</span></div>
+</section>
+
+<!-- ============================ P8 — ENGINEERING ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">06 · Engineering &amp; Open-source Practice</p>
+    <h2 class="sec">Engineered the way an open-source contribution should be</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p>
+    The platform is version-controlled, continuously integrated, reviewed, tested and documented. These are the practices
+    behind NLR's requirement for open-source software development: version control, CI/CD, and collaborative code review.
+  </p>
+
+  <div class="cols-2" style="margin-top:6px">
+    <div class="card">
+      <div class="icn">⚙︎</div>
+      <h3>Continuous integration (GitHub Actions)</h3>
+      <ul class="clean" style="font-size:9.2pt">
+        <li><strong>Julia test matrix</strong> over versions <span class="mono">1.10</span> and <span class="mono">1.11</span>, on <span class="mono">ubuntu</span> and <span class="mono">macOS</span>, with coverage upload.</li>
+        <li><strong>Python pipeline job</strong> that runs the pipeline and confirms the analytics are generated.</li>
+        <li><strong>Web build job</strong> that type-checks and builds the studio.</li>
+        <li><strong>Docs and format checks</strong>, a Documenter build and a JuliaFormatter gate.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="icn">⌥</div>
+      <h3>Collaborative engineering hygiene</h3>
+      <ul class="clean" style="font-size:9.2pt">
+        <li><span class="mono">CODEOWNERS</span> routes review on every pull request.</li>
+        <li>Issue and PR templates, plus <span class="mono">CONTRIBUTING.md</span>, <span class="mono">CODE_OF_CONDUCT.md</span> and <span class="mono">SECURITY.md</span>.</li>
+        <li>Dependabot updates, a semantic-versioned <span class="mono">CHANGELOG</span>, and <span class="mono">CITATION.cff</span>.</li>
+        <li>Per-study test suites; system and expansion run in CI, with opt-in simulation and power-flow smoke tests.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="figure" style="margin-top:10px">
+    <img src="assets/shot-capabilities.png" alt="Capability-to-artifact mapping in the studio"/>
+    <div class="cap"><span class="fig-tag">Figure 6</span> &nbsp; The studio's own capability panel, where each engineering claim links to the file in the repository that backs it.</div>
+  </div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>Sienna Platform Capability</span></div>
+</section>
+
+<!-- ============================ P9 — DOCS & TRAINING ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">07 · Documentation &amp; Training</p>
+    <h2 class="sec">Documentation and training that staff can learn from</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p>
+    NLR needs a partner who can deliver structured training and documentation to technical staff. The platform ships both:
+    a Documenter.jl site organized with the <strong>Diátaxis</strong> framework, and a six-module curriculum that teaches
+    the Sienna stack through the codebase itself.
+  </p>
+
+  <div class="cols-2">
+    <div class="card soft">
+      <h3>Documentation site (Documenter.jl)</h3>
+      <ul class="clean" style="font-size:9.2pt">
+        <li><strong>Tutorials</strong> for production cost, expansion, and power flow.</li>
+        <li><strong>How-to guides</strong> for building a system and regenerating results.</li>
+        <li><strong>Explanation</strong> of the architecture and the formulations.</li>
+        <li><strong>Reference</strong> with generated API documentation.</li>
+      </ul>
+      <div class="note">docs/, built and published in CI</div>
+    </div>
+    <div class="card soft">
+      <h3>Training curriculum</h3>
+      <ul class="clean" style="font-size:9.2pt">
+        <li>Repo-specific exercises, checkpoints, and a capstone.</li>
+        <li>A 3-day instructor-led intensive, plus a self-paced two-week track.</li>
+        <li>An assessment rubric and per-module knowledge checks.</li>
+        <li>Written so engineers with no prior Julia can follow along.</li>
+      </ul>
+      <div class="note">training/curriculum.md</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:13px">The six modules</h3>
+  <table class="tbl">
+    <thead><tr><th>Module</th><th>Focus</th><th>Sienna surface taught</th></tr></thead>
+    <tbody>
+      <tr><td class="req">M1</td><td>Julia &amp; the Sienna ecosystem</td><td class="mono">PowerSystems · PowerSimulations · PowerFlows · …</td></tr>
+      <tr><td class="req">M2</td><td>The PowerSystems.jl data model</td><td class="mono">System · components · time series</td></tr>
+      <tr><td class="req">M3</td><td>Production-cost simulation</td><td class="mono">templates · UC&#8594;ED · feedforwards</td></tr>
+      <tr><td class="req">M4</td><td>Power flow &amp; PTDF analysis</td><td class="mono">PTDF · DC/AC flow · congestion</td></tr>
+      <tr><td class="req">M5</td><td>Capacity expansion in JuMP</td><td class="mono">investment model · reserve · CO₂ cap</td></tr>
+      <tr><td class="req">M6</td><td>Analytics &amp; reproducibility</td><td class="mono">results extraction · JSON · studio</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin-top:6px">
+    <div class="ct">Knowledge transfer, ready to adapt</div>
+    The same curriculum that brings our own engineers up to speed is a ready foundation for training NLR staff. It is
+    exercise-driven and tied to working code, and the modules and exercises can be retargeted to NLR's own systems.
+  </div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>Sienna Platform Capability</span></div>
+</section>
+
+<!-- ============================ P10 — TRACEABILITY ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">08 · Requirements Traceability</p>
+    <h2 class="sec">Each required capability, mapped to where we show it</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p class="muted" style="margin-bottom:9px">
+    Each row restates a capability from NLR's Statement of Need and points to the work that backs it. Six are demonstrated
+    directly in code. Responsive advisory is something we evidence through method and engineering practice rather than a
+    code artifact.
+  </p>
+
+  <table class="tbl matrix">
+    <thead><tr><th>Required capability (NLR)</th><th>Where we show it</th><th style="width:13%">Status</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="req">Sienna platform architecture: PowerSystems.jl, PowerSimulations.jl &amp; related packages</td>
+        <td class="ev">A typed <span class="mono">PowerSystems.System</span> built from data, driven through PowerSimulations decision models and PowerFlows / PowerNetworkMatrices analysis. <span class="mono">src/systems · operations · powerflow</span></td>
+        <td><span class="chk">●</span> Demonstrated</td>
+      </tr>
+      <tr>
+        <td class="req">Scientific computing in the Julia language</td>
+        <td class="ev">A clean Julia package: module structure, multiple dispatch, reproducible <span class="mono">Project.toml</span> environments, typed APIs and docstrings throughout. <span class="mono">src/ package entry</span></td>
+        <td><span class="chk">●</span> Demonstrated</td>
+      </tr>
+      <tr>
+        <td class="req">Develop &amp; test optimization-based simulation models</td>
+        <td class="ev">UC/ED templates, a sequential UC&#8594;ED simulation with feedforwards, and a JuMP capacity-expansion model, solved with HiGHS and backed by a per-study test suite. <span class="mono">src/operations · src/expansion · test/</span></td>
+        <td><span class="chk">●</span> Demonstrated</td>
+      </tr>
+      <tr>
+        <td class="req">Open-source practice: version control, CI/CD, collaborative code review</td>
+        <td class="ev">GitHub Actions (tests across OS and version, pipeline, web, docs, format), CODEOWNERS review, PR/issue templates, Dependabot, and a semantic changelog. <span class="mono">.github/ · CONTRIBUTING.md</span></td>
+        <td><span class="chk">●</span> Demonstrated</td>
+      </tr>
+      <tr>
+        <td class="req">Deliver structured technical training &amp; documentation</td>
+        <td class="ev">A Documenter.jl site (Diátaxis) and a six-module, exercise-driven curriculum with capstone, schedules and an assessment rubric. <span class="mono">docs/ · training/curriculum.md</span></td>
+        <td><span class="chk">●</span> Demonstrated</td>
+      </tr>
+      <tr>
+        <td class="req">Responsive technical advisory within defined deliverable structures</td>
+        <td class="ev">The modular architecture and a stable, regenerable result set make discrete, scoped deliverables straightforward. This is the basis of the advisory model in our proposal. <span class="mono">run_study() · results/*.json</span></td>
+        <td><span style="color:var(--cyan);font-weight:800">◗</span> Methodology</td>
+      </tr>
+      <tr>
+        <td class="req">Energy-systems modeling: grid planning, operations simulation, capacity expansion</td>
+        <td class="ev">All three studies in one platform: production-cost operations, network power flow, and long-term capacity expansion on a shared system. <span class="mono">three coupled studies</span></td>
+        <td><span class="chk">●</span> Demonstrated</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout violet">
+    <div class="ct">All seven capabilities addressed</div>
+    Six are shown directly in code. Responsive advisory is covered by a defined method and our day-to-day engineering
+    practice. There isn't a capability in the Statement of Need our team hasn't already worked with on the Sienna stack.
+  </div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>Sienna Platform Capability</span></div>
+</section>
+
+<!-- ============================ P11 — TEAM & CLOSE ============================ -->
+<section class="page">
+  <div class="rh"><img src="assets/ultratech-logo-dark.svg" alt="Ultra Tech LLC"/><div class="rh-meta"></div></div>
+  <div class="pbody">
+  <div class="sec-head">
+    <p class="eyebrow">09 · The Team &amp; Engagement Readiness</p>
+    <h2 class="sec">The engineers who built it would do the work</h2>
+    <div class="bar"></div>
+  </div>
+
+  <p>
+    The platform was designed and built by our engineers <strong>Waleed</strong> and <strong>Kamran</strong>. Between them
+    they cover the whole stack: the typed PowerSystems data model, PowerSimulations operations, the JuMP investment model,
+    the CI/CD pipeline, and the documentation and training.
+  </p>
+
+  <div class="cols-2" style="margin-top:6px">
+    <div class="person">
+      <div class="avatar">W</div>
+      <div>
+        <div class="nm">Waleed</div>
+        <div class="ro">Sienna Modeling &amp; Optimization Lead</div>
+        <div style="font-size:9pt;color:var(--muted)">System modeling in PowerSystems.jl, UC&#8594;ED simulations in PowerSimulations.jl, and the JuMP capacity-expansion model. He leads model development and validation.</div>
+      </div>
+    </div>
+    <div class="person">
+      <div class="avatar">K</div>
+      <div>
+        <div class="nm">Kamran</div>
+        <div class="ro">Software, Analytics &amp; Delivery Lead</div>
+        <div style="font-size:9pt;color:var(--muted)">Power-flow analysis, the analytics and JSON layer, the reproducible pipeline, CI/CD, the results studio, and the documentation and training.</div>
+      </div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:6px">Full names, résumés and credentials available on request.</div>
+
+  <h3 style="margin-top:13px">What this means for the engagement</h3>
+  <div class="cols-3" style="margin-top:4px">
+    <div class="card soft"><h4>Little ramp-up</h4><p style="font-size:9pt;margin:0" class="muted">We already know the Sienna packages, workflows and conventions the work calls for.</p></div>
+    <div class="card soft"><h4>Checkable results</h4><p style="font-size:9pt;margin:0" class="muted">Deterministic regeneration, unit tests and CI let NLR verify what we deliver.</p></div>
+    <div class="card soft"><h4>Knowledge transfer</h4><p style="font-size:9pt;margin:0" class="muted">A ready training curriculum and Diátaxis docs make staff enablement part of the work.</p></div>
+  </div>
+
+  <div class="callout" style="margin-top:13px">
+    <div class="ct">In short</div>
+    We have already built, end to end, a working platform that exercises the same Sienna work NLR is asking for, and we can
+    bring that experience to NLR's projects right away.
+  </div>
+
+  <div class="hr" style="margin-top:14px"></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div>
+      <div style="font-weight:800;color:var(--ink);font-size:11pt">Ultra Tech LLC</div>
+      <div class="muted" style="font-size:9pt">Scientific Computing &amp; Energy Systems Engineering</div>
+    </div>
+    <div class="kv" style="text-align:right">
+      <span class="k">Contact</span><span class="v">info@ultratechteam.com</span>
+      <span class="k">Web</span><span class="v">ultratechteam.com</span>
+    </div>
+  </div>
+  </div>
+  <div class="rf"><span>Ultra Tech LLC</span><span class="pn">Page&nbsp;</span><span>Sienna Platform Capability</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+{
+  "generated_at": "2026-06-14T20:32:51Z",
+  "seed": 20260101,
+  "base_power_mva": 100.0,
+  "study": "Tri-Regional Interconnection",
+  "pipeline_version": "1.0.0",
+  "studies": [
+    "operations",
+    "capacity_expansion",
+    "power_flow"
+  ],
+  "tech_meta": {
+    "nuclear": {
+      "label": "Nuclear",
+      "color": "#c026d3",
+      "group": "firm",
+      "order": 0
+    },
+    "coal": {
+      "label": "Coal",
+      "color": "#57534e",
+      "group": "fossil",
+      "order": 1
+    },
+    "gas_cc": {
+      "label": "Gas CC",
+      "color": "#0ea5e9",
+      "group": "fossil",
+      "order": 2
+    },
+    "gas_ct": {
+      "label": "Gas CT",
+      "color": "#38bdf8",
+      "group": "fossil",
+      "order": 3
+    },
+    "hydro": {
+      "label": "Hydro",
+      "color": "#2563eb",
+      "group": "renewable",
+      "order": 4
+    },
+    "wind_onshore": {
+      "label": "Onshore Wind",
+      "color": "#14b8a6",
+      "group": "renewable",
+      "order": 5
+    },
+    "wind_offshore": {
+      "label": "Offshore Wind",
+      "color": "#0d9488",
+      "group": "renewable",
+      "order": 6
+    },
+    "solar_pv": {
+      "label": "Solar PV",
+      "color": "#f59e0b",
+      "group": "renewable",
+      "order": 7
+    },
+    "battery": {
+      "label": "Battery",
+      "color": "#a3e635",
+      "group": "storage",
+      "order": 8
+    },
+    "battery_4h": {
+      "label": "Battery (4h)",
+      "color": "#a3e635",
+      "group": "storage",
+      "order": 8
+    },
+    "battery_8h": {
+      "label": "Battery (8h)",
+      "color": "#84cc16",
+      "group": "storage",
+      "order": 9
+    },
+    "unserved": {
+      "label": "Unserved",
+      "color": "#ef4444",
+      "group": "unserved",
+      "order": 99
+    },
+    "curtailment": {
+      "label": "Curtailed",
+      "color": "#475569",
+      "group": "curtailment",
+      "order": 98
+    }
+  },
+  "zone_meta": {
+    "Coast": {
+      "color": "#38bdf8",
+      "blurb": "Dense coastal load center; nuclear + offshore wind + gas."
+    },
+    "Desert": {
+      "color": "#f59e0b",
+      "blurb": "Solar-rich exporter with midday surplus and gas backup."
+    },
+    "Highlands": {
+      "color": "#22d3ee",
+      "blurb": "Hydro and wind resource hub; legacy coal retiring."
+    }
+  }
+}
